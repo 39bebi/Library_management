@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Library Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            text-align: center;
+        }
+
+        h1 {
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin: 20px auto;
+            width: 300px;
+            box-shadow: 0 0 5px gray;
+        }
+
+        a {
+            display: block;
+            background: #3498db;
+            color: white;
+            padding: 12px;
+            margin: 10px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Library Management Dashboard</h1>
+
+<div class="card">
+    <h2>Total Books</h2>
+    <h3>{{ total_books }}</h3>
+</div>
+
+<div class="card">
+    <h2>Total Members</h2>
+    <h3>{{ total_members }}</h3>
+</div>
+
+<a href="/books">Book Management</a>
+
+<a href="/members">Member Management</a>
+
+<a href="/logout">Logout</a>
+
+</body>
+</html>
