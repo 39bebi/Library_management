@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Member Management</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            text-align: center;
+        }
+
+        h1 {
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+        }
+
+        input {
+            padding: 10px;
+            margin: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: green;
+            color: white;
+            border: none;
+        }
+
+        table {
+            margin: auto;
+            width: 70%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 12px;
+        }
+
+        th {
+            background: #3498db;
+            color: white;
+        }
+
+        a {
+            display: block;
+            margin: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Member Management</h1>
+
+<h2>Register New Member</h2>
+
+<form method="POST">
+
+    <input type="text"
+           name="name"
+           placeholder="Member Name"
+           required>
+
+    <input type="text"
+           name="phone"
+           placeholder="Phone Number">
+
+    <button type="submit">Add Member</button>
+
+</form>
+
+<h2>Members List</h2>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Phone</th>
+    </tr>
+
+    {% for member in member_list %}
+    <tr>
+        <td>{{ member.id }}</td>
+        <td>{{ member.name }}</td>
+        <td>{{ member.phone }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<a href="/dashboard">Back to Dashboard</a>
+
+</body>
+</html>
