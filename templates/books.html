@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Management</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            text-align: center;
+        }
+
+        h1 {
+            background: #34495e;
+            color: white;
+            padding: 20px;
+        }
+
+        input {
+            padding: 10px;
+            margin: 8px;
+        }
+
+        button {
+            padding: 10px;
+            background: green;
+            color: white;
+            border: none;
+        }
+
+        table {
+            margin: auto;
+            border-collapse: collapse;
+            width: 80%;
+            background: white;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid black;
+        }
+
+        th {
+            background: #3498db;
+            color: white;
+        }
+
+        a {
+            display: block;
+            margin: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Book Management</h1>
+
+<h2>Add New Book</h2>
+
+<form method="POST">
+
+    <input type="text"
+           name="title"
+           placeholder="Book Title"
+           required>
+
+    <input type="text"
+           name="author"
+           placeholder="Author Name"
+           required>
+
+    <input type="text"
+           name="category"
+           placeholder="Category">
+
+    <input type="number"
+           name="quantity"
+           placeholder="Quantity"
+           min="0"
+           required>
+
+    <button type="submit">Add Book</button>
+
+</form>
+
+<h2>Book List</h2>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Category</th>
+        <th>Quantity</th>
+    </tr>
+
+    {% for book in book_list %}
+    <tr>
+        <td>{{ book.id }}</td>
+        <td>{{ book.title }}</td>
+        <td>{{ book.author }}</td>
+        <td>{{ book.category }}</td>
+        <td>{{ book.quantity }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<a href="/dashboard">Back to Dashboard</a>
+
+</body>
+</html>
